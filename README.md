@@ -2,6 +2,8 @@
 
 REST API service that ingests insurance policies and claim reports, extracts verbatim grounded policy citations (`quote`, `start`, `end`), and classifies coverage (`COVERED` | `NOT_COVERED` | `PARTIAL` | `UNCERTAIN`) with calibrated class probabilities via a dedicated Decision API.
 
+**Demo video:** [Watch walkthrough (4m 24s)](https://drive.google.com/file/d/1uycbH6xhwisdymu_5uFuYq2087r2lPtZ/view)
+
 ## Requirements
 
 - Python 3.11+ and [`uv`](https://docs.astral.sh/uv/)

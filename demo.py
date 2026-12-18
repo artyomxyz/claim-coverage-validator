@@ -28,7 +28,11 @@ def highlight(text: str, citations: list[dict]) -> str:
         out.append(f"<mark>{html.escape(text[start:end])}</mark>")
         cursor = end
     out.append(html.escape(text[cursor:]))
-    return f"<pre style='white-space:pre-wrap'>{''.join(out)}</pre>"
+    return (
+        "<pre style='white-space:pre-wrap;font-family:monospace;"
+        "font-size:0.85rem;line-height:1.45;margin:0'>"
+        f"{''.join(out)}</pre>"
+    )
 
 
 st.set_page_config(page_title="Claim Coverage Validator", layout="wide")
@@ -86,7 +90,7 @@ if st.button("Validate Coverage", type="primary"):
         + res["applicable_exclusions"]
         + res["deductible"]
     )
-    left.markdown(highlight(policy_text, citations), unsafe_allow_html=True)
+    left.html(highlight(policy_text.strip(), citations))
 
     for label, items in [
         ("Coverage", res["applicable_coverage"]),
